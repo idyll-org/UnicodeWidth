@@ -28,7 +28,7 @@ UnicodeWidth = { git = "https://github.com/idyll-org/UnicodeWidth", branch = "ma
 
 ## Use
 
-```
+```idris
 use UnicodeWidth (width, widthCjk, charWidth, charWidthCjk)
 
 widths : (Int, Int, Int, Maybe Int, (Maybe Int, Maybe Int))
