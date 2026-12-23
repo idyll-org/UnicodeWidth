@@ -10,15 +10,17 @@ digit s i = stringByteAt s i - 48
 
 @terminating
 field : String -> Int -> Int -> Int
-field s i n = if n <= 0 then 0 else field s i (n - 1) * 64 + digit s (i + n - 1)
+field s i n
+  | n <= 0 = 0
+  | otherwise = field s i (n - 1) * 64 + digit s (i + n - 1)
 
 -- The failures among the string cases from byte `at`, most recent first.
 @terminating
 checkStrings : Int -> List (String, (Int, Int), (Int, Int)) -> List (String, (Int, Int), (Int, Int))
-checkStrings at bad =
-  if at >= stringByteLength strCases
-    then bad
-    else let
+checkStrings at bad
+  | at >= stringByteLength strCases = bad
+  | otherwise =
+    let
       len = field strCases (at + 4) 3
     in let
       s = stringSlice strCases (at + 7) (at + 7 + len)
@@ -31,17 +33,19 @@ checkStrings at bad =
     in checkStrings (at + 7 + len) bad2
 
 decodeWidth : Int -> Maybe Int
-decodeWidth n = if n == 0 then Nothing else Just (n - 1)
+decodeWidth n
+  | n == 0 = Nothing
+  | otherwise = Just (n - 1)
 
 @terminating
 checkChars
    : Int
   -> List (Char, (Maybe Int, Maybe Int), (Maybe Int, Maybe Int))
   -> List (Char, (Maybe Int, Maybe Int), (Maybe Int, Maybe Int))
-checkChars at bad =
-  if at >= stringByteLength charCases
-    then bad
-    else let
+checkChars at bad
+  | at >= stringByteLength charCases = bad
+  | otherwise =
+    let
       c = charFromCode (field charCases at 4)
     in let
       expected = (decodeWidth (digit charCases (at + 4)), decodeWidth (digit charCases (at + 5)))

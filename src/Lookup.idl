@@ -37,10 +37,10 @@ codePoint s i = byte s i * 4096 + byte s (i + 2)
 -- digits and start with `lo hi`; or `0 - 1` when no record holds it.
 @terminating
 searchFrom : String -> Int -> Int -> Int -> Int -> Int
-searchFrom table size cp lo hi =
-  if lo >= hi
-    then 0 - 1
-    else let
+searchFrom table size cp lo hi
+  | lo >= hi = 0 - 1
+  | otherwise =
+    let
       mid = (lo + hi) / 2
     in let
       at = mid * size
