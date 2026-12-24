@@ -7,12 +7,12 @@ use UnicodeWidth.Machine (strWidth)
 use Std.Tuple (fst)
 
 single : (Int -> (Int, Int)) -> Char -> Maybe Int
-single lookup c =
-  let
+single lookup c
+  | cp < 127 = if cp >= 32 then Just 1 else Nothing
+  | cp >= 160 = Just (fst (lookup cp))
+  | otherwise = Nothing
+  where
     cp = charCode c
-  in if cp < 127
-    then (if cp >= 32 then Just 1 else Nothing)
-    else if cp >= 160 then Just (fst (lookup cp)) else Nothing
 
 -- The columns `c` takes on its own, or `Nothing` for a control character.
 -- Characters of ambiguous width are narrow.
