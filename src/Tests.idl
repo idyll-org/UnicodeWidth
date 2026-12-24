@@ -22,13 +22,9 @@ checkStrings at bad
   | otherwise =
     let
       len = field strCases (at + 4) 3
-    in let
       s = stringSlice strCases (at + 7) (at + 7 + len)
-    in let
       expected = (field strCases at 2, field strCases (at + 2) 2)
-    in let
       actual = (width s, widthCjk s)
-    in let
       bad2 = if actual == expected then bad else (s, expected, actual) :: bad
     in checkStrings (at + 7 + len) bad2
 
@@ -47,11 +43,8 @@ checkChars at bad
   | otherwise =
     let
       c = charFromCode (field charCases at 4)
-    in let
       expected = (decodeWidth (digit charCases (at + 4)), decodeWidth (digit charCases (at + 5)))
-    in let
       actual = (charWidth c, charWidthCjk c)
-    in let
       bad2 = if actual == expected then bad else (c, expected, actual) :: bad
     in checkChars (at + 6) bad2
 
@@ -71,20 +64,12 @@ examples : () -> () ! Test
 examples u =
   let
     a = assertEq (width "hello") 5 "ascii"
-  in let
     b = assertEq (width "日本語") 6 "wide"
-  in let
     family = "\U0001F468\u200D\U0001F469\u200D\U0001F467"
-  in let
     c = assertEq (width family) 2 "a ZWJ sequence is one emoji"
-  in let
     d = assertEq (charWidth (charFromCode 7)) Nothing "a control character"
-  in let
     e = assertEq (charWidth '○') (Just 1) "ambiguous is narrow"
-  in let
     f = assertEq (charWidthCjk '○') (Just 2) "ambiguous is wide in CJK"
-  in let
     g = assertEq (width "\U0001F1FA\U0001F1F8") 2 "a flag"
-  in let
     h = assertEq (width "\r\n") 1 "CR LF is one column"
   in assertEq unicodeVersion (17, 0, 0) "unicode version"

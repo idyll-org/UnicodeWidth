@@ -42,7 +42,6 @@ searchFrom table size cp lo hi
   | otherwise =
     let
       mid = (lo + hi) / 2
-    in let
       at = mid * size
     in if cp < codePoint table at
       then searchFrom table size cp lo mid
@@ -63,9 +62,7 @@ trie : String -> Int -> Int
 trie root cp =
   let
     middle = byte root (2 * shr cp 13)
-  in let
     leaf = byte widthMiddle (2 * (middle * 64 + bitAnd (shr cp 7) 63))
-  in let
     packed = byte widthLeaves (2 * (leaf * 32 + bitAnd (shr cp 2) 31))
   in bitAnd (shr packed (2 * bitAnd cp 3)) 3
 
