@@ -40,9 +40,8 @@ searchFrom : String -> Int -> Int -> Int -> Int -> Int
 searchFrom table size cp lo hi
   | lo >= hi = 0 - 1
   | otherwise =
-    let
-      mid = (lo + hi) / 2
-      at = mid * size
+    let mid = (lo + hi) / 2
+        at = mid * size
     in if cp < codePoint table at
       then searchFrom table size cp lo mid
       else if cp > codePoint table (at + 4) then searchFrom table size cp (mid + 1) hi else at
@@ -60,10 +59,9 @@ inRanges table cp = search table 8 cp >= 0
 -- the special cases".
 trie : String -> Int -> Int
 trie root cp =
-  let
-    middle = byte root (2 * shr cp 13)
-    leaf = byte widthMiddle (2 * (middle * 64 + bitAnd (shr cp 7) 63))
-    packed = byte widthLeaves (2 * (leaf * 32 + bitAnd (shr cp 2) 31))
+  let middle = byte root (2 * shr cp 13)
+      leaf = byte widthMiddle (2 * (middle * 64 + bitAnd (shr cp 7) 63))
+      packed = byte widthLeaves (2 * (leaf * 32 + bitAnd (shr cp 2) 31))
   in bitAnd (shr packed (2 * bitAnd cp 3)) 3
 
 -- A special case from `table`: the width, and what the state machine needs to
@@ -73,8 +71,7 @@ trie root cp =
 -- last arm, a wide emoji -- is never taken.
 special : String -> Int -> (Int, Int)
 special table cp =
-  let
-    at = search table 12 cp
+  let at = search table 12 cp
   in if at < 0
     then (2, 5)
     else (digit table (at + 8), byte table (at + 9) * 64 + digit table (at + 11))
