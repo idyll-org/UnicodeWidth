@@ -19,5 +19,4 @@
 -- As with the crate, these are the widths a terminal is *likely* to use: no
 -- specification binds terminals, and some differ.
 
-@pub
-use UnicodeWidth.Width (charWidth, charWidthCjk, width, widthCjk, unicodeVersion)
+@pub use UnicodeWidth.Width (charWidth, charWidthCjk, width, widthCjk, unicodeVersion)
