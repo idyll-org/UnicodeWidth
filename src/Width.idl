@@ -1,6 +1,7 @@
 -- The package's surface, re-exported by `Lib.idl`. It lives here rather than in
 -- the root module so that `Tests.idl` can reach it.
 
+use Std.Char as C
 use UnicodeWidth.Tables as T
 use UnicodeWidth.Lookup (lookupWidth, lookupWidthCjk)
 use UnicodeWidth.Machine (strWidth)
@@ -12,7 +13,7 @@ single lookup c
   | cp >= 160 = Just (fst (lookup cp))
   | otherwise = Nothing
   where
-    cp = charCode c
+    cp = C.code c
 
 -- The columns `c` takes on its own, or `Nothing` for a control character.
 -- Characters of ambiguous width are narrow.
