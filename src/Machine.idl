@@ -19,6 +19,9 @@
 -- Copyright 2012-2025 The Rust Project Developers, and the Idyll port's
 -- authors. Dual-licensed under Apache-2.0 or MIT: see COPYRIGHT.
 
+use Std.Char as C
+use Std.String as S
+use Std.Collections.Array as Array
 use Std.Num.Bits (bitAnd, bitOr, bitNot)
 use Std.Bool (not)
 use Std.Tuple (fst, snd)
@@ -384,11 +387,11 @@ widthFrom : Bool -> Array Char -> Int -> Int -> Int -> Int
 widthFrom cjk chars i sum next
   | i < 0 = sum
   | otherwise =
-    case step cjk (charCode (arrayGetOr ' ' chars i)) next of
+    case step cjk (C.code (Array.getOr ' ' chars i)) next of
       (add, info) -> widthFrom cjk chars (i - 1) (sum + add) info
 
 -- The width of `s`, in an East Asian context when `cjk`.
 @pub(pkg)
 strWidth : Bool -> String -> Int
 strWidth cjk s =
-  let chars = stringToChars s in widthFrom cjk chars (arrayLen chars - 1) 0 infoDefault
+  let chars = S.toCharArray s in widthFrom cjk chars (Array.length chars - 1) 0 infoDefault
